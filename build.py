@@ -25,7 +25,7 @@ OUT = ROOT / "public"
 # Order of languages in the switcher. Kazakh first as the state language.
 LANGS = ["kk", "ru", "en"]
 SECTIONS = ["about", "education", "studies", "activities", "projects", "plans", "contact"]
-ASSET_VERSION = "1.3.0"  # bump to bust browser caches after CSS/JS changes
+ASSET_VERSION = "2.1.0"  # bump to bust browser caches after CSS/JS changes
 
 # Public address of the deployed site, e.g. SITE_URL=https://24b031068.free.nf python3 build.py
 # When set, canonical and hreflang links become absolute (what search engines expect).
@@ -37,6 +37,14 @@ ICONS = {
     "dance": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="M13 7l-2 6 3 3v5M11 13l-4 2-2 5M13 8l5 2 2-3"/></svg>',
     "music": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
     "snow": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20l7-9 3 4 3-3 5 8z"/><path d="M14 6l1.5-3M17 7l3-1.5M6 5l2 2"/></svg>',
+}
+
+
+DOODLES = {
+    "heart": '<svg class="doodle heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg>',
+    "arrow": '<svg class="doodle arrow" viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M4 10c20 40 60 46 104 30M96 30l12 10-14 8"/></svg>',
+    "squiggle": '<svg class="doodle squiggle" viewBox="0 0 120 20" aria-hidden="true" focusable="false"><path d="M2 10c10-12 18 12 28 0s18 12 28 0 18 12 28 0 18 12 28 0"/></svg>',
+    "sparkle": '<svg class="doodle sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></svg>',
 }
 
 
@@ -113,9 +121,8 @@ def head(t: dict, title: str, description: str, prefix: str, alternates: bool = 
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16141c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8c1738">
 {alt}
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION}">
@@ -123,9 +130,10 @@ def head(t: dict, title: str, description: str, prefix: str, alternates: bool = 
 </head>"""
 
 
-def section(sid: str, title: str, body: str, extra_cls: str = "") -> str:
-    return (f'<section id="{sid}" class="section reveal {extra_cls}" aria-labelledby="{sid}-title">'
-            f'<h2 id="{sid}-title">{e(title)}</h2>{body}</section>')
+def section(sid: str, title: str, body: str, tone: str = "blush") -> str:
+    """Full-width band; tone picks the background (blush, rose, wine, check)."""
+    return (f'<section id="{sid}" class="section reveal tone-{tone}" aria-labelledby="{sid}-title">'
+            f'<div class="container"><h2 id="{sid}-title">{e(title)}</h2>{body}</div></section>')
 
 
 def render_lang(code: str, all_data: dict) -> str:
@@ -134,7 +142,10 @@ def render_lang(code: str, all_data: dict) -> str:
     nav_links = "".join(f'<li><a href="#{s}">{e(t["nav"][s])}</a></li>' for s in SECTIONS)
 
     hobbies = "".join(
-        f'<li class="card hobby"><span class="icon">{ICONS[h["icon"]]}</span>'
+        f'<li class="card hobby"><div class="hobby-photo">'
+        f'<img src="{p}assets/hobby-{h["icon"]}.jpg?v={ASSET_VERSION}" width="360" height="450" '
+        f'alt="{e(h["alt"])}" loading="lazy" decoding="async">'
+        f'<span class="icon">{ICONS[h["icon"]]}</span></div>'
         f'<h4>{e(h["name"])}</h4><p>{e(h["text"])}</p></li>' for h in t["about"]["hobbies"])
     about = (f'<p class="lead">{e(t["about"]["text"])}</p>'
              f'<h3>{e(t["about"]["hobbiesTitle"])}</h3><ul class="grid grid-3" role="list">{hobbies}</ul>')
@@ -169,6 +180,9 @@ def render_lang(code: str, all_data: dict) -> str:
     contact = f'<p>{e(t["contact"]["text"])}</p><ul class="contact-list" role="list">{clinks}</ul>'
 
     bars = "".join('<span></span>' for _ in range(5))
+    first, _, last = t["hero"]["name"].partition(" ")
+    words = [w.strip() for w in t["hero"]["tagline"].split("·")] + [h["name"] for h in t["about"]["hobbies"]]
+    marquee = "".join(f'<span>{e(w)}</span><span class="dot">♥</span>' for w in words)
 
     return f"""<!DOCTYPE html>
 <html lang="{code}" dir="ltr">
@@ -189,23 +203,39 @@ def render_lang(code: str, all_data: dict) -> str:
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <section class="hero container" aria-labelledby="hero-title">
-    <div class="eq" aria-hidden="true">{bars}</div>
-    <p class="greeting">{e(t["hero"]["greeting"])}</p>
-    <h1 id="hero-title">{e(t["hero"]["name"])}</h1>
-    <p class="tagline">{e(t["hero"]["tagline"])}</p>
-    <p class="intro">{e(t["hero"]["intro"])}</p>
-    <p><a class="button" href="#contact">{e(t["hero"]["cta"])}</a></p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="script hero-script">{e(t["deco"]["script"])} {DOODLES["arrow"]}</p>
+        <div class="eq" aria-hidden="true">{bars}</div>
+        <p class="greeting">{e(t["hero"]["greeting"])}</p>
+        <h1 id="hero-title"><span class="first">{e(first)}</span> <span class="last">{e(last)}</span></h1>
+        <p class="tagline">{e(t["hero"]["tagline"])}</p>
+        <p class="intro">{e(t["hero"]["intro"])}</p>
+        <p><a class="button" href="#contact">{e(t["hero"]["cta"])}</a></p>
+      </div>
+      <figure class="hero-photo">
+        <div class="stamp"><img src="{p}assets/ayana.jpg?v={ASSET_VERSION}" width="557" height="700"
+          alt="{e(t["deco"]["photoAlt"])}" decoding="async" fetchpriority="high"></div>
+        <span class="tape" aria-hidden="true"></span>
+        <p class="sticker" aria-hidden="true">{e(t["deco"]["sticker"])}</p>
+        <p class="script hello" aria-hidden="true">{e(t["deco"]["hello"])}</p>
+        {DOODLES["heart"]}{DOODLES["heart"].replace('doodle heart', 'doodle heart heart-2')}{DOODLES["sparkle"]}
+      </figure>
+    </div>
   </section>
-  <div class="container">
-    {section("about", t["about"]["title"], about)}
-    {section("education", t["education"]["title"], education)}
-    {section("studies", t["studies"]["title"], studies)}
-    {section("activities", t["activities"]["title"], activities)}
-    {section("projects", t["projects"]["title"], projects)}
-    {section("plans", t["plans"]["title"], plans)}
-    {section("contact", t["contact"]["title"], contact)}
-  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}{marquee}</div></div>
+  {section("about", t["about"]["title"], about, "blush")}
+  {section("education", t["education"]["title"], education, "rose")}
+  {section("studies", t["studies"]["title"], studies, "blush")}
+  <aside class="quote-band" aria-label="{e(t["deco"]["quote"])}">
+    <div class="container"><p class="quote">{e(t["deco"]["quote"])}</p>
+    <p class="script">{e(t["deco"]["quoteScript"])}</p>{DOODLES["squiggle"]}</div>
+  </aside>
+  {section("activities", t["activities"]["title"], activities, "rose")}
+  {section("projects", t["projects"]["title"], projects, "blush")}
+  {section("plans", t["plans"]["title"], plans, "wine")}
+  {section("contact", t["contact"]["title"], contact, "check")}
 </main>
 <footer class="site-footer">
   <div class="container">

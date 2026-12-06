@@ -38,9 +38,9 @@
     "text": "I like it when technology, people and creativity meet. Information Systems gives me the technical side, while mentoring and marketing work teach me to listen, explain and present ideas clearly.",
     "hobbiesTitle": "What I love",
     "hobbies": [
-      {"icon": "dance", "name": "Dancing", "text": "Dancing is how I recharge and express myself — it keeps me energetic and disciplined."},
-      {"icon": "music", "name": "Music", "text": "There is always music around me: while studying, travelling or just relaxing."},
-      {"icon": "snow", "name": "Snowboarding", "text": "Winter means mountains. Snowboarding taught me to fall, get up and try again."}
+      {"icon": "dance", "alt": "Dancers on a stage under spotlights", "name": "Dancing", "text": "Dancing is how I recharge and express myself — it keeps me energetic and disciplined."},
+      {"icon": "music", "alt": "Phone playing music with wired earphones", "name": "Music", "text": "There is always music around me: while studying, travelling or just relaxing."},
+      {"icon": "snow", "alt": "Snowboarders in helmets and goggles, photographed from below against the sky", "name": "Snowboarding", "text": "Winter means mountains. Snowboarding taught me to fall, get up and try again."}
     ]
   },
   "education": {
@@ -94,6 +94,14 @@
       {"label": "Instagram", "handle": "@a_nauryzbayeva", "href": "https://www.instagram.com/a_nauryzbayeva/"},
       {"label": "GitHub", "handle": "Ayanan2022", "href": "https://github.com/Ayanan2022"}
     ]
+  },
+  "deco": {
+    "script": "she decided to believe in her own magic",
+    "photoAlt": "Portrait of Ayana Nauryzbayeva",
+    "sticker": "KBTU · 2028",
+    "quote": "One step at a time.",
+    "quoteScript": "you'll get there",
+    "hello": "hello!"
   },
   "privacy": {
     "title": "Privacy",
