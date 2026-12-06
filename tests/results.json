@@ -69,7 +69,7 @@
       "name": "Text colour contrast meets WCAG AA (≥ 4.5:1) in light and dark mode",
       "ac": "AC-09",
       "result": "PASS",
-      "evidence": "light body text 16.0:1, light muted text 7.1:1, light accent text 5.6:1, light button 5.9:1, light meta labels 6.2:1, dark body text 16.0:1, dark muted text 8.8:1, dark accent text 8.4:1, dark button 8.4:1, dark meta labels 8.7:1"
+      "evidence": "light body text 9.8:1, light muted text 6.3:1, light accent text 7.6:1, light button 8.7:1, light meta labels 6.3:1, dark body text 9.8:1, dark muted text 6.3:1, dark accent text 7.6:1, dark button 8.7:1, dark meta labels 6.3:1"
     },
     {
       "id": "TC-11",
@@ -111,14 +111,14 @@
       "name": "No console errors; each page under 150 KB with no third-party requests",
       "ac": "AC-13",
       "result": "PASS",
-      "evidence": "/: errors=0, 4 requests, 17.4 KB; /kk/: errors=0, 4 requests, 29.2 KB; /ru/: errors=0, 4 requests, 29.0 KB; /en/: errors=0, 4 requests, 25.5 KB; /404.html: errors=0, 4 requests, 16.8 KB"
+      "evidence": "/: errors=0, 3 requests, 26.2 KB; /kk/: errors=0, 7 requests, 138.9 KB; /ru/: errors=0, 7 requests, 138.6 KB; /en/: errors=0, 7 requests, 134.7 KB; /404.html: errors=0, 3 requests, 25.6 KB"
     },
     {
       "id": "TC-17",
       "name": "No placeholder, template or untranslated text",
       "ac": "AC-01",
       "result": "PASS",
-      "evidence": "kk: 4103 chars, forbidden=[]; ru: 3981 chars, forbidden=[]; en: 3829 chars, forbidden=[]"
+      "evidence": "kk: 4375 chars, forbidden=[]; ru: 4252 chars, forbidden=[]; en: 4108 chars, forbidden=[]"
     }
   ]
 }
