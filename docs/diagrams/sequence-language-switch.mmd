@@ -1,0 +1,26 @@
+%% Sequence diagram — visitor switches language while reading a section
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant JS as main.js
+  participant LS as localStorage
+  participant H as InfinityFree (Apache)
+  V->>B: opens https://<subdomain>/
+  B->>H: GET /
+  H-->>B: index.html (chooser) + main.js
+  B->>JS: run
+  JS->>LS: getItem("preferredLang")
+  alt preference saved
+    LS-->>JS: "ru"
+    JS->>B: location.replace("ru/")
+  else no preference
+    LS-->>JS: null
+    B-->>V: shows ҚАЗ / RU / EN choices
+  end
+  V->>B: reads /en/#education, clicks "ҚАЗ"
+  B->>JS: click handler
+  JS->>LS: setItem("preferredLang","kk")
+  JS->>B: href = "../kk/#education"
+  B->>H: GET /kk/
+  H-->>B: kk/index.html (lang="kk", UTF-8)
+  B-->>V: same section, in Kazakh

@@ -1,0 +1,59 @@
+%% Component / class diagram — build-time and run-time structure
+classDiagram
+  direction LR
+  class ContentFile {
+    <<JSON, one per language>>
+    code
+    meta: title, description
+    ui, nav
+    hero, about, education
+    studies, activities, projects
+    plans, contact, privacy, notFound
+  }
+  class BuildScript {
+    <<build.py, stdlib only>>
+    LANGS = kk, ru, en
+    load(lang) dict
+    check_keys(data)
+    render_lang(code, data) html
+    render_chooser(data) html
+    render_404(data) html
+    main()
+  }
+  class LanguagePage {
+    <<public/xx/index.html>>
+    header + nav + lang switcher
+    7 sections
+    footer + privacy
+  }
+  class ChooserPage {
+    <<public/index.html>>
+  }
+  class ErrorPage {
+    <<public/404.html>>
+  }
+  class StyleSheet {
+    <<assets/style.css>>
+    mobile-first layout
+    light/dark scheme
+    reduced-motion
+  }
+  class Behaviour {
+    <<assets/main.js>>
+    saveLang() / readLang()
+    mobile menu toggle
+    scroll reveal + nav highlight
+  }
+  class ServerConfig {
+    <<.htaccess>>
+    HTTPS redirect
+    UTF-8, 404, headers
+  }
+  ContentFile "3" --> BuildScript : read by
+  BuildScript --> LanguagePage : generates 3
+  BuildScript --> ChooserPage : generates
+  BuildScript --> ErrorPage : generates
+  LanguagePage ..> StyleSheet : links
+  LanguagePage ..> Behaviour : links
+  ChooserPage ..> Behaviour : links
+  ServerConfig ..> LanguagePage : serves

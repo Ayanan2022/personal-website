@@ -1,0 +1,9 @@
+%% Deployment — from repository to InfinityFree
+flowchart LR
+  A[content/*.json<br/>src/assets] -->|python3 build.py| B[public/]
+  B -->|tests/test_site.py| C{17 checks pass?}
+  C -- no --> A
+  C -- yes --> D[git commit + tag v1.0.0]
+  D --> E[GitHub repo Ayanan2022]
+  B -->|File Manager / FTP upload to htdocs| F[(InfinityFree hosting)]
+  F --> G[https://&lt;subdomain&gt;<br/>free SSL certificate]

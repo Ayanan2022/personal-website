@@ -1,0 +1,16 @@
+%% Sitemap — Ayana Nauryzbayeva personal website
+flowchart TD
+  R["/ — language chooser<br/>(remembers last choice; /?choose forces it)"]
+  R --> KK["/kk/ — Қазақша"]
+  R --> RU["/ru/ — Русский"]
+  R --> EN["/en/ — English"]
+  KK & RU & EN --> P["Every language page has the same structure<br/>header: nav + ҚАЗ | RU | EN switcher"]
+  P --> S1["#about<br/>intro + hobbies"]
+  P --> S2["#education<br/>KBTU, Gymnasium No. 159"]
+  P --> S3["#studies<br/>completed subjects"]
+  P --> S4["#activities<br/>mentor, senate"]
+  P --> S5["#projects"]
+  P --> S6["#plans"]
+  P --> S7["#contact<br/>Telegram, Instagram, GitHub"]
+  P --> F["footer<br/>privacy statement"]
+  X["/404.html — any unknown URL"] -.links back.-> KK & RU & EN
