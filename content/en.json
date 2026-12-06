@@ -1,0 +1,110 @@
+{
+  "code": "en",
+  "label": "English",
+  "short": "EN",
+  "meta": {
+    "title": "Ayana Nauryzbayeva — Information Systems student at KBTU",
+    "description": "Personal website of Ayana Nauryzbayeva, Information Systems student at Kazakh-British Technical University: education, subjects, activities, projects and plans."
+  },
+  "ui": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "langNav": "Choose language",
+    "newTab": "(opens in a new tab)",
+    "backToTop": "Back to top",
+    "footer": "© 2026 Ayana Nauryzbayeva. Built through a documented AI-assisted (vibe-coding) workflow for KBTU Software Engineering, TSIS #01.",
+    "home": "Home"
+  },
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "studies": "Subjects",
+    "activities": "Activities",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Ayana Nauryzbayeva",
+    "tagline": "Information Systems student at KBTU · mentor · dancer",
+    "intro": "I study Information Systems at Kazakh-British Technical University (2024–2028). Besides my studies, I am a mentor for first-year students for the second year in a row and a member of the marketing department of my faculty's student senate. In my free time I dance, listen to music and go snowboarding.",
+    "cta": "Get in touch"
+  },
+  "about": {
+    "title": "About me",
+    "text": "I like it when technology, people and creativity meet. Information Systems gives me the technical side, while mentoring and marketing work teach me to listen, explain and present ideas clearly.",
+    "hobbiesTitle": "What I love",
+    "hobbies": [
+      {"icon": "dance", "name": "Dancing", "text": "Dancing is how I recharge and express myself — it keeps me energetic and disciplined."},
+      {"icon": "music", "name": "Music", "text": "There is always music around me: while studying, travelling or just relaxing."},
+      {"icon": "snow", "name": "Snowboarding", "text": "Winter means mountains. Snowboarding taught me to fall, get up and try again."}
+    ]
+  },
+  "education": {
+    "title": "Education",
+    "items": [
+      {"period": "2024 – 2028 (expected)", "place": "Kazakh-British Technical University (KBTU)", "detail": "Bachelor's programme, major: Information Systems. Currently in my second year."},
+      {"period": "Before 2024", "place": "Gymnasium No. 159", "detail": "Secondary education, where my interest in technology and teamwork began."}
+    ]
+  },
+  "studies": {
+    "title": "Completed subjects",
+    "intro": "A selection of courses from my first year at KBTU and what each one gave me.",
+    "subjects": [
+      {"name": "Programming Principles I", "text": "Basics of programming: variables, conditions, loops, functions and solving problems step by step."},
+      {"name": "Programming Principles II", "text": "Larger programs: working with data structures, files and small practical projects."},
+      {"name": "Calculus I", "text": "Limits, derivatives and integrals — the mathematical language for describing change."},
+      {"name": "Discrete Mathematics", "text": "Logic, sets, graphs and combinatorics — the foundation of algorithms and databases."},
+      {"name": "Linear Algebra", "text": "Vectors, matrices and systems of equations, used everywhere from graphics to data analysis."},
+      {"name": "Academic English", "text": "Academic reading, writing and presenting in English."}
+    ],
+    "current": "Currently studying: Software Engineering — this website is my TSIS #01 project for that course."
+  },
+  "activities": {
+    "title": "Activities & achievements",
+    "items": [
+      {"title": "Mentor for first-year students", "meta": "2nd year as a mentor", "text": "I help new KBTU students adapt: explaining how the university works, answering questions and supporting them during their first semesters."},
+      {"title": "Faculty student senate — marketing department", "meta": "Member", "text": "I work on the promotion of student events and initiatives of our faculty and help communicate them to students."}
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "items": [
+      {"title": "This trilingual personal website", "text": "Kazakh, Russian and English versions, responsive and accessible layout, built with HTML, CSS and JavaScript through a documented requirements → design → code → test → launch process.", "href": "https://github.com/Ayanan2022", "linkLabel": "Source on GitHub"},
+      {"title": "Event promotion for the faculty senate", "text": "Marketing work for student events: announcements and communication with students.", "href": "", "linkLabel": ""}
+    ]
+  },
+  "plans": {
+    "title": "Future plans",
+    "items": [
+      "Graduate in Information Systems in 2028 with a strong portfolio of real projects.",
+      "Grow where technology meets business and marketing — for example business analysis, product work or digital marketing tools.",
+      "Keep improving my web development skills and publish my projects on GitHub.",
+      "Continue mentoring and help new students feel at home at KBTU."
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "The easiest way to reach me is a message on Telegram or Instagram. For code, see my GitHub.",
+    "links": [
+      {"label": "Telegram", "handle": "@a_nauryzbayeva", "href": "https://t.me/a_nauryzbayeva"},
+      {"label": "Instagram", "handle": "@a_nauryzbayeva", "href": "https://www.instagram.com/a_nauryzbayeva/"},
+      {"label": "GitHub", "handle": "Ayanan2022", "href": "https://github.com/Ayanan2022"}
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "text": "This site shows only information I chose to publish. It has no cookies, analytics, trackers or forms and collects no personal data. Your language choice is remembered only in your own browser (local storage)."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go back to the home page.",
+    "back": "Home page"
+  },
+  "chooser": {
+    "title": "Choose a language"
+  }
+}
