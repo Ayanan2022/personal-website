@@ -1,0 +1,124 @@
+{
+  "base": "http://localhost:8765",
+  "results": [
+    {
+      "id": "TC-01",
+      "name": "Root page offers all three languages",
+      "ac": "AC-01",
+      "result": "PASS",
+      "evidence": "HTTP 200, links ['kk/', 'ru/', 'en/']"
+    },
+    {
+      "id": "TC-02",
+      "name": "Each language page declares correct lang, UTF-8 and translated title",
+      "ac": "AC-05",
+      "result": "PASS",
+      "evidence": "kk: HTTP 200, lang=kk, charset=utf-8, content-type='text/html', title='Аяна Наурызбаева — ҚБТУ «Ақпараттық жүйелер» студенті'; ru: HTTP 200, lang=ru, charset=utf-8, content-type='text/html', title='Аяна Наурызбаева — студентка «Информационных систем», КБТУ'; en: HTTP 200, lang=en, charset=utf-8, content-type='text/html', title='Ayana Nauryzbayeva — Information Systems student at KBTU'"
+    },
+    {
+      "id": "TC-03",
+      "name": "Language switcher on every main page, current language marked",
+      "ac": "AC-02",
+      "result": "PASS",
+      "evidence": "kk: ['../kk/', '../ru/', '../en/'], current=kk; ru: ['../kk/', '../ru/', '../en/'], current=ru; en: ['../kk/', '../ru/', '../en/'], current=en"
+    },
+    {
+      "id": "TC-04",
+      "name": "Switching language keeps the visitor in the same section",
+      "ac": "AC-03",
+      "result": "PASS",
+      "evidence": "EN #education → http://localhost:8765/kk/#education, heading 'Білім'"
+    },
+    {
+      "id": "TC-05",
+      "name": "Chosen language is remembered for the next visit",
+      "ac": "AC-04",
+      "result": "PASS",
+      "evidence": "Opening / after choosing kk → http://localhost:8765/kk/"
+    },
+    {
+      "id": "TC-06",
+      "name": "All navigation links lead to existing sections",
+      "ac": "AC-06",
+      "result": "PASS",
+      "evidence": "kk: 7 links, missing=[], contact in view=True; ru: 7 links, missing=[], contact in view=True; en: 7 links, missing=[], contact in view=True"
+    },
+    {
+      "id": "TC-07",
+      "name": "No horizontal scrolling at 320/390/768/1024/1440 px in all languages",
+      "ac": "AC-07",
+      "result": "PASS",
+      "evidence": "overflow: none (15 combinations)"
+    },
+    {
+      "id": "TC-08",
+      "name": "Mobile menu opens with keyboard, closes with Escape, focus returns",
+      "ac": "AC-08",
+      "result": "PASS",
+      "evidence": "hidden initially=True, expanded=true, visible=True, after Esc=false, focus returned=True"
+    },
+    {
+      "id": "TC-09",
+      "name": "Accessibility structure: one h1, no skipped heading levels, named links, decorative SVG hidden, skip link, safe external links",
+      "ac": "AC-09",
+      "result": "PASS",
+      "evidence": "kk: {'h1': 1, 'skips': 0, 'imgsNoAlt': 0, 'svgsExposed': 0, 'unnamed': 0, 'ext': 4, 'extBad': 0, 'skip': True}; ru: {'h1': 1, 'skips': 0, 'imgsNoAlt': 0, 'svgsExposed': 0, 'unnamed': 0, 'ext': 4, 'extBad': 0, 'skip': True}; en: {'h1': 1, 'skips': 0, 'imgsNoAlt': 0, 'svgsExposed': 0, 'unnamed': 0, 'ext': 4, 'extBad': 0, 'skip': True}"
+    },
+    {
+      "id": "TC-10",
+      "name": "Text colour contrast meets WCAG AA (≥ 4.5:1) in light and dark mode",
+      "ac": "AC-09",
+      "result": "PASS",
+      "evidence": "light body text 16.0:1, light muted text 7.1:1, light accent text 5.6:1, light button 5.9:1, light meta labels 6.2:1, dark body text 16.0:1, dark muted text 8.8:1, dark accent text 8.4:1, dark button 8.4:1, dark meta labels 8.7:1"
+    },
+    {
+      "id": "TC-11",
+      "name": "Kazakh-specific letters render and no replacement characters appear",
+      "ac": "AC-05",
+      "result": "PASS",
+      "evidence": "found әғқңөұүі of әғқңөұүі; U+FFFD present=False"
+    },
+    {
+      "id": "TC-12",
+      "name": "Error page is friendly and offers a way back in all three languages",
+      "ac": "AC-10",
+      "result": "PASS",
+      "evidence": "HTTP 200, languages ['kk', 'ru', 'en']"
+    },
+    {
+      "id": "TC-13",
+      "name": "Unknown URL returns HTTP 404 (on InfinityFree: custom 404 page via .htaccess)",
+      "ac": "AC-10",
+      "result": "PASS",
+      "evidence": "HTTP 404, title 'Error response'"
+    },
+    {
+      "id": "TC-14",
+      "name": "Site remains fully readable with JavaScript disabled",
+      "ac": "AC-11",
+      "result": "PASS",
+      "evidence": "all sections opaque=True, navigation visible=True"
+    },
+    {
+      "id": "TC-15",
+      "name": "Animations are disabled when the user prefers reduced motion",
+      "ac": "AC-12",
+      "result": "PASS",
+      "evidence": "equalizer animation-name=none"
+    },
+    {
+      "id": "TC-16",
+      "name": "No console errors; each page under 150 KB with no third-party requests",
+      "ac": "AC-13",
+      "result": "PASS",
+      "evidence": "/: errors=0, 4 requests, 17.4 KB; /kk/: errors=0, 4 requests, 29.2 KB; /ru/: errors=0, 4 requests, 29.0 KB; /en/: errors=0, 4 requests, 25.5 KB; /404.html: errors=0, 4 requests, 16.8 KB"
+    },
+    {
+      "id": "TC-17",
+      "name": "No placeholder, template or untranslated text",
+      "ac": "AC-01",
+      "result": "PASS",
+      "evidence": "kk: 4103 chars, forbidden=[]; ru: 3981 chars, forbidden=[]; en: 3829 chars, forbidden=[]"
+    }
+  ]
+}
